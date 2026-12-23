@@ -1,0 +1,204 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weekly Casino</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f2f7;color:#18202d;font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif}
+main{max-width:480px;margin:auto;padding:24px 18px 100px}
+h1{font-size:30px;letter-spacing:-1px}
+h2{font-size:21px}
+.panel{background:white;border-radius:22px;padding:20px;margin:16px 0;box-shadow:0 4px 16px #00000008}
+.wallet{background:linear-gradient(135deg,#0755ce,#1685ff);color:white}
+.balance{font-size:46px;font-weight:750;margin:8px 0}
+button,input{font:inherit;border:0;border-radius:14px;padding:14px}
+button{background:#007aff;color:white;font-weight:600;cursor:pointer}
+button:disabled{opacity:.35}
+input{background:#f2f2f7;width:110px}
+.game{display:block;width:100%;margin:8px 0;background:#f0f5ff;color:#18202d;text-align:left}
+nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:center;gap:8px;padding:12px 8px calc(12px + env(safe-area-inset-bottom))}
+nav button{background:#f0f5ff;color:#007aff}
+.cards{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.card{width:60px;height:84px;background:white;border:1px solid #ddd;border-radius:12px;display:grid;place-items:center;font-size:24px;box-shadow:0 3px 8px #0001}
+.red{color:#d52c43}
+.hidden{background:#007aff;color:white}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.muted{color:#697386;font-size:13px;line-height:1.6}
+</style>
+</head>
+<body>
+<main>
+<h1>Weekly Casino</h1>
+<div class="panel wallet">
+<small>Available balance</small>
+<div class="balance" id="balance">100</div>
+<small>Virtual coins</small>
+<p id="reset"></p>
+</div>
+<div id="view"></div>
+</main>
+<nav>
+<button onclick="go('home')">Casino</button>
+<button onclick="go('wallet')">Wallet</button>
+<button onclick="go('records')">Records</button>
+</nav>
+<script>
+const key="weeklyCasinoV1";
+let page="home";
+function week(){
+ let d=new Date();
+ d.setHours(0,0,0,0);
+ d.setDate(d.getDate()-d.getDay());
+ return d.getTime();
+}
+function fresh(records=[]){
+ return {week:week(),balance:100,peak:100,records,history:[],round:null,shoe:[]};
+}
+let s;
+try{s=JSON.parse(localStorage.getItem(key))||fresh()}
+catch(e){s=fresh()}
+function save(){
+ try{localStorage.setItem(key,JSON.stringify(s))}
+ catch(e){document.getElementById("reset").textContent="Saving unavailable";}
+}
+function rollover(){
+ if(s.week!==week()){
+  if(s.round?.active)finish();
+  s=fresh([...s.records,{
+   date:new Date(s.week).toLocaleDateString(),
+   peak:s.peak,end:s.balance
+  }]);
+  save();
+ }
+}
+function shuffle(){
+ let a=[];
+ for(let i=0;i<6;i++)
+ for(let suit of ["♠","♥","♦","♣"])
+ for(let r=1;r<=13;r++)a.push([r,suit]);
+ for(let i=a.length-1;i>0;i--){
+  let j=Math.floor(Math.random()*(i+1));
+  [a[i],a[j]]=[a[j],a[i]];
+ }
+ return a;
+}
+function draw(){return s.shoe.pop()}
+function total(a){
+ let n=a.reduce((x,c)=>x+Math.min(c[0],10),0);
+ let aces=a.filter(c=>c[0]===1).length;
+ while(aces--&&n+10<=21)n+=10;
+ return n;
+}
+function natural(a){return a.length===2&&total(a)===21}
+function settle(mult,msg){
+ let r=s.round;
+ s.balance+=r.bet*mult;
+ s.peak=Math.max(s.peak,s.balance);
+ r.active=false;
+ r.msg=msg;
+ s.history.unshift({bet:r.bet,net:r.bet*(mult-1),msg});
+ save();
+}
+function deal(){
+ rollover();
+ let b=Number(document.getElementById("bet").value);
+ if(!Number.isInteger(b)||b<1||b>s.balance||s.round?.active)return;
+ if(s.shoe.length<60)s.shoe=shuffle();
+ s.balance-=b;
+ s.round={bet:b,p:[draw(),draw()],d:[draw(),draw()],active:true,msg:""};
+ let r=s.round;
+ if(natural(r.p)||natural(r.d)){
+  if(natural(r.p)&&natural(r.d))settle(1,"Push");
+  else if(natural(r.p))settle(2.5,"Blackjack!");
+  else settle(0,"Dealer blackjack");
+ }
+ save();
+ render();
+}
+function finish(){
+ let r=s.round;
+ if(!r?.active)return;
+ if(total(r.p)>21){settle(0,"Bust");return}
+ while(total(r.d)<17)r.d.push(draw());
+ let p=total(r.p),d=total(r.d);
+ if(d>21||p>d)settle(2,"You win");
+ else if(p===d)settle(1,"Push");
+ else settle(0,"Dealer wins");
+}
+function hit(){
+ if(!s.round?.active)return;
+ s.round.p.push(draw());
+ if(total(s.round.p)>=21)finish();
+ save();render();
+}
+function stand(){finish();render()}
+function doubleBet(){
+ let r=s.round;
+ if(!r?.active||r.p.length!==2||s.balance<r.bet)return;
+ s.balance-=r.bet;
+ r.bet*=2;
+ r.p.push(draw());
+ finish();render();
+}
+function cards(a,hide=false){
+ return '<div class="cards">'+a.map((c,i)=>{
+ if(hide&&i===1)return '<div class="card hidden">◆</div>';
+ let rank=["","A",2,3,4,5,6,7,8,9,10,"J","Q","K"][c[0]];
+ return '<div class="card '+("♥♦".includes(c[1])?"red":"")+'">'+rank+c[1]+'</div>';
+ }).join("")+'</div>';
+}
+function go(p){page=p;render()}
+function render(){
+ rollover();
+ document.getElementById("balance").textContent=s.balance.toLocaleString();
+ let next=new Date(s.week);
+ next.setDate(next.getDate()+7);
+ document.getElementById("reset").textContent="Next reset: "+next.toLocaleDateString();
+ let v=document.getElementById("view"),r=s.round;
+ if(page==="home"){
+ v.innerHTML=`<h2>Choose a game</h2>
+ <div class="panel">
+ <button class="game" onclick="go('blackjack')">♠　Blackjack　›</button>
+ <button class="game" disabled>◉　Roulette · Coming later</button>
+ <button class="game" disabled>⚄　Craps · Coming later</button>
+ </div>
+ <div class="panel"><h2>This week</h2>
+ Highest balance: ${s.peak} coins</div>`;
+ }
+ if(page==="blackjack"){
+ v.innerHTML=`<h2>Blackjack</h2>
+ <div class="panel">
+ <small>Dealer ${r&&!r.active?total(r.d):""}</small>
+ ${r?cards(r.d,r.active):""}
+ <small>Your hand ${r?total(r.p):""}</small>
+ ${r?cards(r.p):""}
+ <h2>${r?.active?"Bet: "+r.bet+" coins":r?.msg||"Place your bet"}</h2>
+ ${r?.active?`<div class="actions">
+ <button onclick="hit()">Hit</button>
+ <button onclick="stand()">Stand</button>
+ <button onclick="doubleBet()" ${r.p.length!==2||s.balance<r.bet?"disabled":""}>Double</button>
+ </div>`:`<div class="actions">
+ <input id="bet" type="number" min="1" max="${Math.floor(s.balance)}" value="1">
+ <button onclick="deal()" ${s.balance<1?"disabled":""}>Deal</button>
+ </div>`}
+ </div>
+ <p class="muted">Six decks · Dealer stands on soft 17 · Blackjack pays 3:2. Virtual coins only. No real money.</p>`;
+ }
+ if(page==="wallet"){
+ v.innerHTML='<div class="panel"><h2>Weekly history</h2>'+
+ (s.history.map(h=>'<p>'+h.msg+' · '+(h.net>0?"+":"")+h.net+' coins</p>').join("")||"No completed hands yet.")+'</div>';
+ }
+ if(page==="records"){
+ v.innerHTML='<div class="panel"><h2>Personal records</h2><p>Current weekly high: '+s.peak+'</p>'+
+ s.records.slice().sort((a,b)=>b.peak-a.peak).map(h=>'<p>'+h.date+' · Peak '+h.peak+' · Finish '+h.end+'</p>').join("")+'</div>';
+ }
+ save();
+}
+render();
+setInterval(()=>{if(s.week!==week())render()},1000);
+</script>
+</body>
+</html>
