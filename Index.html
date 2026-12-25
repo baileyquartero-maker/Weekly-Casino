@@ -1,204 +1,256 @@
 
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f6fa">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Weekly Casino</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#f2f2f7;color:#18202d;font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif}
-main{max-width:480px;margin:auto;padding:24px 18px 100px}
-h1{font-size:30px;letter-spacing:-1px}
-h2{font-size:21px}
-.panel{background:white;border-radius:22px;padding:20px;margin:16px 0;box-shadow:0 4px 16px #00000008}
-.wallet{background:linear-gradient(135deg,#0755ce,#1685ff);color:white}
-.balance{font-size:46px;font-weight:750;margin:8px 0}
-button,input{font:inherit;border:0;border-radius:14px;padding:14px}
-button{background:#007aff;color:white;font-weight:600;cursor:pointer}
-button:disabled{opacity:.35}
-input{background:#f2f2f7;width:110px}
-.game{display:block;width:100%;margin:8px 0;background:#f0f5ff;color:#18202d;text-align:left}
-nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:center;gap:8px;padding:12px 8px calc(12px + env(safe-area-inset-bottom))}
-nav button{background:#f0f5ff;color:#007aff}
-.cards{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
-.card{width:60px;height:84px;background:white;border:1px solid #ddd;border-radius:12px;display:grid;place-items:center;font-size:24px;box-shadow:0 3px 8px #0001}
-.red{color:#d52c43}
-.hidden{background:#007aff;color:white}
-.actions{display:flex;gap:8px;flex-wrap:wrap}
-.muted{color:#697386;font-size:13px;line-height:1.6}
+:root{--bg:#f5f6fa;--white:#fff;--ink:#172132;--muted:#66758a;--blue:#0878ed;--light:#eaf3ff;--line:#e5e9f0;--green:#16845f;--red:#cc4050;--shadow:0 5px 24px #1d35570a}
+*{box-sizing:border-box}html{color-scheme:light}body{margin:0;background:var(--bg);color:var(--ink);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}button,input,select{font:inherit}button{border:0;cursor:pointer;color:inherit;touch-action:manipulation}button:disabled{opacity:.35;cursor:default}button:focus-visible,a:focus-visible{outline:3px solid #97caff;outline-offset:2px}button:not(:disabled):active{transform:scale(.98)}main{max-width:660px;margin:auto;padding:calc(20px + env(safe-area-inset-top)) 17px calc(105px + env(safe-area-inset-bottom))}h1,h2,h3,p{margin:0}h1{font-size:29px;letter-spacing:-1.1px}h2{font-size:19px;letter-spacing:-.35px}h3{font-size:15px}p{line-height:1.5}.muted{color:var(--muted)}.small{font-size:12px}.medium{font-size:14px}.row{display:flex;align-items:center;gap:10px}.between{justify-content:space-between}.wrap{flex-wrap:wrap}.center{text-align:center;justify-content:center}.stack{display:grid;gap:12px}.section{margin:19px 0}.panel{background:white;border:1px solid #edf0f5;border-radius:22px;padding:17px;box-shadow:var(--shadow);margin:12px 0}.wallet{background:linear-gradient(130deg,#1566d8,#198aff);color:white;border:0;position:relative;overflow:hidden}.wallet:before{content:"";position:absolute;width:240px;height:240px;border:1px solid #ffffff33;border-radius:50%;right:-110px;top:-120px;box-shadow:0 0 0 24px #ffffff0b,0 0 0 54px #ffffff09;pointer-events:none}.wallet .muted{color:#e3efff}.balance{font-size:44px;line-height:1.1;font-weight:750;letter-spacing:-1.5px;margin:7px 0;font-variant-numeric:tabular-nums}.wallet.compact{margin:14px 0;padding:13px 17px}.wallet.compact .balance{font-size:25px;margin:0}.button{border-radius:13px;padding:12px 15px;font-weight:650;background:var(--light);color:#0967cf;min-height:43px;text-align:center}.button.primary{background:var(--blue);color:white}.button.neutral{background:#f1f3f7;color:var(--ink)}.button.danger{color:var(--red);background:#fff0f1}.button.full{width:100%}.back{background:transparent;color:var(--blue);font-weight:650;padding:4px 0 10px;display:inline-flex;gap:5px;align-items:center}.link{color:var(--blue);background:none;padding:4px;font-weight:650}.tile{background:white;border-radius:18px;box-shadow:var(--shadow);display:flex;align-items:center;text-align:left;padding:16px;width:100%;gap:14px;border:1px solid #edf0f5}.tile .arrow{margin-left:auto;color:#8d98a9}.gameicon{width:49px;height:49px;border-radius:15px;background:var(--light);color:#1578e7;display:grid;place-items:center;font-size:25px;font-weight:650;flex-shrink:0}.tile strong{display:block;font-size:16px;margin-bottom:4px}.tile small{color:var(--muted);font-size:12px}.nav{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;border-top:1px solid var(--line);backdrop-filter:blur(16px);z-index:10;padding:5px 10px calc(7px + env(safe-area-inset-bottom))}.nav-inner{max-width:660px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr)}.nav button{background:transparent;color:#8290a3;display:grid;place-items:center;gap:4px;padding:7px 3px;font-size:11px;font-weight:650;border-radius:12px}.nav button.active{color:var(--blue)}.nav svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.metric{padding:13px;background:#f5f7fa;border-radius:14px;min-width:0}.metric strong{display:block;font-size:22px;letter-spacing:-.6px;margin-top:4px;overflow-wrap:anywhere}.positive{color:var(--green)}.negative{color:var(--red)}.divider{height:1px;background:var(--line);margin:12px 0}.cards{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;min-height:90px;margin:12px auto}.playing{position:relative;background:white;border:1px solid #dce2ec;border-radius:12px;width:61px;height:85px;display:flex;flex-direction:column;justify-content:center;align-items:center;box-shadow:0 3px 8px #17213212;font-size:25px;font-weight:700;line-height:1.1}.playing .suit{font-size:23px}.playing.red{color:#cf3647}.playing.hidden{background:repeating-linear-gradient(45deg,#1270dc,#1270dc 5px,#2789f4 5px,#2789f4 10px);color:white;border:3px solid white;outline:1px solid #dce2ec}.playing.empty{background:#f0f3f7;border:1px dashed #cbd5e1;box-shadow:none;color:#b7c3d0}.tablearea{text-align:center;background:#fafbfc;border-radius:17px;padding:14px 8px}.chipline{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:12px 0}.chip{width:47px;height:47px;border-radius:50%;border:2px solid #b9d8fd;box-shadow:inset 0 0 0 3px white;background:#edf5ff;color:#1167c5;font-size:13px;font-weight:750}.chip.selected{border-color:#0878ed;background:#0878ed;color:white;box-shadow:inset 0 0 0 3px #ffffff70}.wager{font-size:27px;font-weight:750;letter-spacing:-.6px}.tag{display:inline-block;font-size:11px;font-weight:650;border-radius:9px;padding:5px 8px;background:#eef3f9;color:var(--muted)}.tag.blue{background:#e8f2ff;color:#096cd4}.tag.green{background:#e8f7ef;color:var(--green)}.tag.red{background:#fceef0;color:var(--red)}.wheel-wrap{width:min(100%,285px);margin:10px auto 15px;position:relative;aspect-ratio:1}.wheel-wrap svg{display:block;width:100%;height:100%;filter:drop-shadow(0 5px 8px #00000013)}.wheel-rotor{width:100%;height:100%;transform-origin:center;will-change:transform;transition:transform 3.15s cubic-bezier(.11,.78,.15,1)}.pointer{position:absolute;left:50%;top:-7px;transform:translateX(-50%);border-left:9px solid transparent;border-right:9px solid transparent;border-top:16px solid var(--blue);z-index:1;filter:drop-shadow(0 1px 2px #0002)}.result-dot{min-width:29px;height:29px;display:inline-grid;place-items:center;border-radius:9px;color:white;font-weight:700;font-size:12px;padding:0 5px}.red-bg{background:#c84658;color:white}.black-bg{background:#263345;color:white}.green-bg{background:#16845f;color:white}.roulette-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.roulette-grid .number{min-height:32px;border-radius:8px;position:relative;font-weight:700;padding:6px 2px;font-size:13px}.roulette-grid .zero{grid-column:span 3}.stakebadge{position:absolute;right:2px;top:2px;background:white;color:#0967cf;border-radius:7px;padding:2px 4px;font-size:10px;box-shadow:0 0 0 1px #99c6f0}.outside{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:9px}.outside button{position:relative;min-height:40px;border-radius:9px;font-weight:650;font-size:12px;background:#edf1f6}.outside button.red-bg{background:#c84658}.outside button.black-bg{background:#263345}.slipitem,.listrow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}.slipitem:last-child,.listrow:last-child{border-bottom:0}.scoreboard{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;text-align:center}.teammark{display:grid;place-items:center;width:47px;height:47px;border-radius:15px;background:#edf1f6;color:#35435b;font-size:16px;font-weight:850;letter-spacing:-.7px;margin:0 auto 7px}.score{font-size:34px;letter-spacing:-1px;font-weight:800;line-height:1}.teamname{font-size:12px;font-weight:700;margin-top:5px}.teamcity{font-size:11px;color:var(--muted)}.tabs{display:flex;background:#e8edf4;border-radius:12px;padding:4px;gap:2px;overflow:auto}.tabs button{padding:9px 12px;white-space:nowrap;flex:1;background:none;color:var(--muted);font-size:13px;font-weight:650;border-radius:9px}.tabs button.active{background:white;box-shadow:0 1px 4px #0001;color:var(--ink)}.market{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}.market button{border:1px solid #dbe7f8;background:#f6faff;border-radius:11px;padding:11px 8px;font-size:12px;font-weight:650;min-height:54px;text-align:left}.market button strong{display:block;color:var(--blue);font-size:15px;margin-top:4px}.market button.selected{border-color:var(--blue);background:#eaf3ff}.scrolltable{overflow:auto}table{width:100%;border-collapse:collapse;font-size:12px;white-space:nowrap}th,td{text-align:right;padding:9px 5px;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left;white-space:normal}th{color:var(--muted);font-weight:600;font-size:10px}.feed{max-height:330px;overflow:auto}.feed .listrow{align-items:flex-start}.clock{font-variant-numeric:tabular-nums;font-weight:750}.progress{background:#e8edf4;border-radius:10px;height:6px;overflow:hidden}.progress span{display:block;background:var(--blue);height:100%;border-radius:10px}.select{border:1px solid #dce5f0;border-radius:11px;padding:11px;background:white;color:var(--ink);width:100%}.overlay{position:fixed;inset:0;z-index:30;background:#16223870;display:grid;align-items:end;justify-items:center;padding:12px;backdrop-filter:blur(7px)}.sheet{width:min(100%,470px);background:#fff;border-radius:26px;padding:25px;max-height:90vh;overflow:auto;box-shadow:0 20px 60px #0002}.recap{min-height:420px;display:flex;flex-direction:column;justify-content:space-between;gap:20px}.recapHero{padding:32px 0;text-align:center}.recapHero .big{font-size:49px;font-weight:800;letter-spacing:-2px;color:#096cda;overflow-wrap:anywhere}.dots{display:flex;justify-content:center;gap:5px}.dots span{width:7px;height:7px;border-radius:50%;background:#dbe4f0}.dots .active{width:20px;background:var(--blue);border-radius:8px}.toast{position:fixed;bottom:calc(82px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);max-width:calc(100% - 32px);background:#1d2b3e;color:white;z-index:40;padding:12px 16px;border-radius:12px;box-shadow:0 5px 20px #0002;font-size:13px}.error{background:#fff0f1;color:var(--red);border-radius:12px;padding:12px;margin:10px 0}.pill{border-radius:20px;padding:7px 12px;background:#edf2f9;font-weight:600;font-size:12px}.footnote{font-size:11px;color:var(--muted);line-height:1.5;text-align:center;margin:14px 4px}.accent{color:var(--blue)}@media(max-width:360px){main{padding-left:11px;padding-right:11px}.panel{padding:13px}.chip{width:42px;height:42px}.stat-grid{gap:7px}.score{font-size:28px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}.wheel-rotor{transition:none}}
 </style>
 </head>
 <body>
-<main>
-<h1>Weekly Casino</h1>
-<div class="panel wallet">
-<small>Available balance</small>
-<div class="balance" id="balance">100</div>
-<small>Virtual coins</small>
-<p id="reset"></p>
-</div>
-<div id="view"></div>
-</main>
-<nav>
-<button onclick="go('home')">Casino</button>
-<button onclick="go('wallet')">Wallet</button>
-<button onclick="go('records')">Records</button>
-</nav>
+<main><div id="header"></div><div id="wallet"></div><div id="view"></div></main>
+<nav class="nav"><div class="nav-inner" id="nav"></div></nav>
+<div id="modal"></div><div id="notifications" role="status" aria-live="polite"></div>
 <script>
-const key="weeklyCasinoV1";
-let page="home";
-function week(){
- let d=new Date();
- d.setHours(0,0,0,0);
- d.setDate(d.getDate()-d.getDay());
- return d.getTime();
+"use strict";
+const VERSION=2, KEY="weeklyCasinoV2", LEGACY_KEYS=["weeklyCasinoV1","weekly-casino-v1"], START=1000, MIN=1, GAME_MS=30*60*1000;
+const MONEY=n=>Number(n).toLocaleString("en-US",{maximumFractionDigits:2}), SIGN=n=>(n>0?"+":"")+MONEY(n), round=n=>Math.round((n+Number.EPSILON)*100)/100;
+const dateLabel=t=>new Date(t).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"});
+function week(t=Date.now()){let d=new Date(t);d.setHours(0,0,0,0);d.setDate(d.getDate()-d.getDay());return +d}
+function nextWeek(t){let d=new Date(t);d.setDate(d.getDate()+7);return +d}
+const esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+let notice="", storageError=false, toastTimer, page="home", bjBet=0, more=false, rouChip=1, rouDraft={}, rouSpin=false, wheelAngle=0, sportChip=1, sportStake=0, sportChoice=null, sportTab="markets", sportGame=null, playerId=null, recap=null, recapIndex=0, lastTick=0;
+const TEAMS=[
+["HON","Honolulu","Tides",[["Bailey West","All-around superstar",99,99,94,91,89,95],["Kellan Moss","Playmaker",84,70,91,65,76,74],["Micah Stone","Big",83,65,58,95,93,62]]],
+["LVN","Las Vegas","Neon",[["Miles Carter","Scorer",89,94,68,68,70,85],["Treson Hayes","Elite playmaker",94,88,99,74,86,88],["Dante Vale","Big",85,68,62,96,95,60]]],
+["SEA","Seattle","Summit",[["Cory Bennett","Sharpshooter",93,99,74,68,75,98],["Jace Wilder","Playmaker",85,72,91,72,78,76],["Elias Reed","Big",84,69,62,95,91,63]]],
+["PHX","Phoenix","Inferno",[["Roman Cole","Scorer",89,95,70,69,71,88],["Theo Brooks","Playmaker",83,73,92,67,75,76],["Jamison Brooks","Defensive powerhouse",92,81,72,99,99,71]]],
+["PDX","Portland","Pines",[["Nolan Price","Scorer",86,92,69,65,68,88],["Kai Mercer","Playmaker",82,73,91,67,78,76],["Silas Ford","Big",84,73,61,95,92,61]]],
+["SDG","San Diego","Breakers",[["Asher Knight","Scorer",91,96,73,70,75,92],["Luca Quinn","Playmaker",86,77,94,70,76,79],["Mason Shaw","Big",85,72,65,95,93,65]]],
+["DEN","Denver","Altitude",[["Drew Hale","Scorer",88,94,72,71,76,89],["Evan Nash","Playmaker",87,78,95,69,84,77],["Oscar Flint","Big",90,78,72,99,97,69]]],
+["AUS","Austin","Outlaws",[["Jalen Cross","Scorer",87,94,69,67,72,87],["Noah Bishop","Playmaker",89,80,97,70,81,82],["Brennan Frost","Big",82,66,63,92,93,62]]],
+["CHI","Chicago","Forge",[["Rylan Pierce","Scorer",90,96,76,73,75,91],["Adrian Knox","Playmaker",88,80,95,73,84,80],["Jonah Ellis","Big",89,77,68,98,97,65]]],
+["BOS","Boston","Harbor",[["Julian Gray","Scorer",88,94,73,70,73,88],["Isaac Lane","Playmaker",84,75,91,68,78,79],["Xavier Ross","Big",86,75,64,96,94,67]]]
+].map(([id,city,name,ps])=>({id,city,name,players:ps.map(([name,role,ovr,shoot,pass,reb,def,three],i)=>({id:id+i,team:id,name,role,ovr,shoot,pass,reb,def,three,index:i}))}));
+const players=TEAMS.flatMap(t=>t.players), team=id=>TEAMS.find(t=>t.id===id), player=id=>players.find(p=>p.id===id);
+function emptyState(now=Date.now()){return {version:VERSION,week:week(now),start:START,balance:START,peak:START,records:[],legacy:[],history:[],round:null,shoe:[],lastBJ:0,roulette:[],lastRou:{},sports:[],career:{},pendingRecap:null}}
+function load(){
+ try{
+  const v=JSON.parse(localStorage.getItem(KEY)||"null");
+  if(v&&v.version===VERSION)return v;
+  const s=emptyState();
+  for(const k of LEGACY_KEYS){
+   let old;try{old=JSON.parse(localStorage.getItem(k)||"null")}catch{}
+   if(!old||!Number.isFinite(old.balance))continue;
+   s.records=(old.records||[]).map(r=>({date:r.date,start:100,end:Number(r.end)||0,peak:Number(r.peak)||100,history:[],legacy:true}));
+   s.legacy=[{date:dateLabel(old.week||Date.now()),start:100,end:old.balance,peak:old.peak||100,history:Array.isArray(old.history)?old.history:[],legacy:true,snapshot:true}];
+   notice="Wallet refreshed to 1,000 coins. Previous records are preserved.";break;
+  }
+  return s;
+ }catch(e){storageError=true;return emptyState()}
 }
-function fresh(records=[]){
- return {week:week(),balance:100,peak:100,records,history:[],round:null,shoe:[]};
-}
-let s;
-try{s=JSON.parse(localStorage.getItem(key))||fresh()}
-catch(e){s=fresh()}
-function save(){
- try{localStorage.setItem(key,JSON.stringify(s))}
- catch(e){document.getElementById("reset").textContent="Saving unavailable";}
-}
-function rollover(){
- if(s.week!==week()){
-  if(s.round?.active)finish();
-  s=fresh([...s.records,{
-   date:new Date(s.week).toLocaleDateString(),
-   peak:s.peak,end:s.balance
-  }]);
-  save();
+let s=load();
+
+function save(){try{localStorage.setItem(KEY,JSON.stringify(s));storageError=false}catch(e){storageError=true}}
+function toast(msg){$('notifications').innerHTML='<div class="toast">'+esc(msg)+'</div>';clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('notifications').innerHTML="",3500)}
+function debit(n){if(!Number.isFinite(n)||n<MIN||n>s.balance+1e-8)return false;s.balance=round(s.balance-n);return true}
+function credit(n){s.balance=round(s.balance+n);s.peak=Math.max(s.peak,s.balance)}
+function log(game,bet,returned,label,at=Date.now()){s.history.unshift({game,bet,net:round(returned-bet),returned:round(returned),label,at})}
+function stats(r){let hist=r.history||[],by={};for(let h of hist){let g=h.game||"Blackjack";let b=by[g]||(by[g]={count:0,net:0});b.count++;b.net=round(b.net+(Number(h.net)||0))}
+ let games=Object.entries(by);return {count:hist.length,most:games.slice().sort((a,b)=>b[1].count-a[1].count)[0]?.[0]||"None",profit:games.slice().filter(x=>x[1].net>0).sort((a,b)=>b[1].net-a[1].net)[0],bigBet:hist.slice().sort((a,b)=>b.bet-a.bet)[0],bigWin:hist.filter(h=>h.net>0).sort((a,b)=>b.net-a.net)[0]}}
+function settleSports(until=Date.now()){
+ let changed=false;
+ for(let g of s.sports){
+  if(g.settled||g.start===null||g.end>until)continue;
+  let result=g.result;
+  for(let w of g.bets){let win=marketWin(w,result,g),amount=win?round(w.stake*w.odds):0;w.status=win?"Won":"Lost";w.returned=amount;credit(amount);log("Basketball",w.stake,amount,w.label,g.end)}
+  for(let p of Object.values(result.box)){let h=s.career[p.id]||(s.career[p.id]={games:0,pts:0,reb:0,ast:0,stl:0,blk:0,recent:[]});h.games++;for(let key of STAT_KEYS)h[key]+=p[key];h.recent.unshift({...p,game:g.id,at:g.end});h.recent=h.recent.slice(0,20)}
+  g.settled=true;changed=true;
  }
+ if(changed){let finished=s.sports.filter(g=>g.settled);if(finished.length>50){let keep=new Set(finished.slice(-50).map(g=>g.id));s.sports=s.sports.filter(g=>!g.settled||keep.has(g.id))}save()}
+ return changed
 }
-function shuffle(){
- let a=[];
- for(let i=0;i<6;i++)
- for(let suit of ["♠","♥","♦","♣"])
- for(let r=1;r<=13;r++)a.push([r,suit]);
- for(let i=a.length-1;i>0;i--){
-  let j=Math.floor(Math.random()*(i+1));
-  [a[i],a[j]]=[a[j],a[i]];
- }
- return a;
+function rollover(now=Date.now()){
+ const w=week(now);if(w<=s.week)return false;
+ const boundary=nextWeek(s.week);settleSports(boundary);
+ if(s.round?.active)finishBJ(boundary);
+ // Wagers cannot cross Sunday in normal play. Refund any legacy/corrupt in-flight stakes to their original week.
+ for(let g of s.sports.filter(g=>!g.settled&&g.bets.length)){for(let b of g.bets){credit(b.stake);log("Basketball",b.stake,b.stake,b.label+" · void at reset",boundary)}g.bets=[]}
+ const record={week:s.week,date:dateLabel(s.week),start:s.start,end:s.balance,peak:s.peak,history:s.history.slice(),id:"week-"+s.week};
+ s.records.push(record);s.pendingRecap=record.id;
+ s.week=w;s.start=START;s.balance=START;s.peak=START;s.history=[];s.round=null;s.shoe=[];s.lastBJ=0;s.lastRou={};s.roulette=[];bjBet=0;rouDraft={};sportStake=0;sportChoice=null;save();return true
 }
-function draw(){return s.shoe.pop()}
-function total(a){
- let n=a.reduce((x,c)=>x+Math.min(c[0],10),0);
- let aces=a.filter(c=>c[0]===1).length;
- while(aces--&&n+10<=21)n+=10;
- return n;
+function sync(){let changed=rollover();changed=settleSports()||changed;if(changed)save();return changed}
+function ensureWeek(){if(rollover()){settleSports();render();showPending();toast("A new week has started.");return false}return true}
+function go(p){page=p;window.scrollTo(0,0);render()}
+const icons={home:'<path d="M3 10 12 3l9 7v11H3z"/><path d="M9 21v-7h6v7"/>',wallet:'<rect x="3" y="5" width="18" height="15" rx="3"/><path d="M3 9h18M16 14h2"/>',records:'<path d="M4 20V10M10 20V4M16 20v-6M22 20H2"/>'};
+function renderHeader(){
+ let title={home:"Weekly Casino",wallet:"Wallet",records:"Records",blackjack:"Blackjack",roulette:"Roulette",sports:"Sportsbook",match:"Basketball",player:"Player profile",mybets:"My Bets",week:"Weekly report"}[page]||"Weekly Casino";
+ let back={blackjack:"home",roulette:"home",sports:"home",match:"sports",player:"sports",mybets:"sports",week:"records"}[page];
+ $('header').innerHTML=(back?'<button class="back" onclick="go(\''+back+'\')">‹ '+({home:"Casino",sports:"Sportsbook",records:"Records"}[back])+'</button>':'')+'<div class="row between"><h1>'+title+'</h1>'+(page==="home"?'<span class="tag blue">Virtual coins</span>':'')+'</div>';
+ const compact=!["home","wallet"].includes(page);
+ $('wallet').innerHTML='<div class="panel wallet '+(compact?'compact':'')+'"><div class="'+(compact?'row between':'')+'"><div><div class="small muted">Available balance</div><div class="balance">'+MONEY(s.balance)+'</div></div><div class="muted small" '+(compact?'style="text-align:right"':'')+'><span>Next reset</span><br><strong id="countdown"></strong></div></div>'+(!compact?'<div class="divider" style="background:#ffffff30"></div><div class="row between small"><span>Weekly allowance '+MONEY(s.start)+'</span><span>High '+MONEY(s.peak)+'</span></div>':'')+'</div>';
+ $('nav').innerHTML=["home","wallet","records"].map((p,i)=>'<button class="'+((p===page||(p==="home"&&["blackjack","roulette","sports","match","player","mybets"].includes(page))||(p==="records"&&page==="week"))?'active':'')+'" onclick="go(\''+p+'\')"><svg viewBox="0 0 24 24">'+icons[p]+'</svg>'+["Casino","Wallet","Records"][i]+'</button>').join("");
+ updateClock()
 }
+function updateClock(){let d=Math.max(0,nextWeek(s.week)-Date.now()),day=Math.floor(d/86400000),hours=Math.floor(d/3600000)%24,m=Math.floor(d/60000)%60;let el=$("countdown");if(el)el.textContent=day+"d "+hours+"h "+m+"m"}
+const metric=(label,value,cls="")=>'<div class="metric"><span class="small muted">'+label+'</span><strong class="'+cls+'">'+value+'</strong></div>';
+const tile=(p,icon,title,description)=>'<button class="tile" onclick="go(\''+p+'\')"><span class="gameicon">'+icon+'</span><span><strong>'+title+'</strong><small>'+description+'</small></span><span class="arrow">›</span></button>';
+function renderHome(){let pending=s.sports.filter(g=>!g.settled).reduce((n,g)=>n+g.bets.length,0);return '<div class="section"><h2>Casino</h2><div class="stack" style="margin-top:12px">'+tile("blackjack","♠","Blackjack","Classic 21 · 3:2 payout")+tile("roulette","◉","Roulette","Single zero · European wheel")+tile("sports","◫","Basketball","Fictional 3-on-3 league"+(pending?' · '+pending+' pending':'') )+'</div></div><div class="panel"><h2>This week</h2><div class="stat-grid" style="margin-top:12px">'+metric("Net result",SIGN(s.balance-s.start),s.balance>=s.start?"positive":"negative")+metric("Completed wagers",s.history.length)+'</div></div><p class="footnote">Virtual coins only. No purchases, cash-out, or extra refills.</p>'}
+function renderHistory(h){return h.length?h.slice(0,150).map(x=>'<div class="listrow"><div><strong>'+esc(x.label||x.msg||x.game||"Wager")+'</strong><p class="small muted">'+esc(x.game||"Blackjack")+' · Stake '+MONEY(x.bet||0)+(x.at?' · '+new Date(x.at).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"}):'')+'</p></div><strong class="'+(x.net>0?'positive':x.net<0?'negative':'muted')+'">'+SIGN(x.net||0)+'</strong></div>').join(""):'<p class="muted small">No completed wagers to show.</p>'}
+function renderWallet(){let escrow=(s.round?.active?s.round.bet:0)+s.sports.filter(g=>!g.settled).flatMap(g=>g.bets).reduce((a,b)=>a+b.stake,0);return '<div class="panel"><div class="stat-grid">'+metric("Weekly net (settled)",SIGN(s.history.reduce((a,b)=>a+b.net,0)))+metric("Pending stakes",MONEY(escrow))+'</div></div><div class="panel"><h2>Betting history</h2><div class="divider"></div>'+renderHistory(s.history)+'</div><p class="footnote">Balance, results, and records are saved on this device. Clearing website data removes them.</p>'}
+let selectedRecord=null;
+function renderRecords(){let r=s.records, sorted=r.slice().sort((a,b)=>b.end-a.end), banked=r.reduce((a,x)=>a+x.end,0), net=r.reduce((a,x)=>a+x.end-x.start,0), highest=Math.max(s.peak,...r.map(r=>r.peak),...s.legacy.map(r=>r.peak));return '<div class="panel"><h2>Lifetime records</h2><div class="stat-grid" style="margin-top:12px">'+metric("Coins banked",MONEY(banked))+metric("Lifetime net",SIGN(net),net>=0?"positive":"negative")+metric("Best weekly finish",MONEY(sorted[0]?.end||0))+metric("Highest balance",MONEY(highest))+metric("Average finish",r.length?MONEY(banked/r.length):"—")+metric("Completed weeks",r.length)+'</div></div><div class="panel"><h2>Top 10 weeks</h2>'+(sorted.length?sorted.slice(0,10).map((x,i)=>'<div class="listrow"><span><strong>#'+(i+1)+' · '+esc(x.date)+'</strong><p class="small muted">Net '+SIGN(x.end-x.start)+'</p></span><strong>'+MONEY(x.end)+'</strong></div>').join(""):'<p class="muted small" style="margin-top:10px">Your first completed week will appear here.</p>')+'</div><div class="panel"><h2>Weekly archives</h2>'+[...r].reverse().map(x=>'<button class="tile" style="margin-top:9px;padding:13px" onclick="openWeek('+r.indexOf(x)+')"><span><strong>'+esc(x.date)+'</strong><small>'+MONEY(x.end)+' coins banked</small></span><span class="arrow">›</span></button>').join("")+(s.legacy.length?'<div class="divider"></div><h3>Before update 0.2</h3>'+s.legacy.map((x,i)=>'<button class="tile" style="margin-top:9px;padding:13px" onclick="openLegacy('+i+')"><span><strong>'+esc(x.date)+'</strong><small>Pre-update snapshot · '+MONEY(x.end)+' coins</small></span><span class="arrow">›</span></button>').join(""):'')+'</div><p class="footnote">Banked coins are permanent records, not spendable currency. Weeks with no play are not automatically credited while the app is closed.</p>'}
+function openWeek(i){selectedRecord=s.records[i];go("week")}function openLegacy(i){selectedRecord=s.legacy[i];go("week")}
+function renderWeek(){let r=selectedRecord;if(!r)return "<p>No report selected.</p>";return '<div class="panel"><h2>'+esc(r.date)+'</h2><div class="stat-grid" style="margin-top:12px">'+metric("Starting balance",MONEY(r.start))+metric("Ending balance",MONEY(r.end))+metric("Highest balance",MONEY(r.peak))+metric("Net result",SIGN(r.end-r.start))+'</div><button class="button primary full" style="margin-top:14px" onclick="openRecap(selectedRecord)">View weekly recap</button></div><div class="panel"><h2>Wager history</h2>'+renderHistory(r.history||[])+'</div>'}
+function chips(selected=null,action="bjAdd"){let list=[1,5,10,20,50,100,...(more?[500,1000]:[])];return '<div class="chipline">'+list.map(c=>'<button class="chip '+(selected===c?'selected':'')+'" onclick="'+action+'('+c+')">'+MONEY(c)+'</button>').join("")+'<button class="button neutral" onclick="more=!more;render()">'+(more?'Less':'More')+'</button></div>'}
+function shuffle(){let a=[];for(let i=0;i<6;i++)for(let suit of ["♠","♥","♦","♣"])for(let r=1;r<=13;r++)a.push([r,suit]);for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function draw(){if(!s.shoe.length)s.shoe=shuffle();return s.shoe.pop()}
+function total(a){let n=a.reduce((x,c)=>x+Math.min(c[0],10),0),aces=a.filter(c=>c[0]===1).length;while(aces--&&n+10<=21)n+=10;return n}
 function natural(a){return a.length===2&&total(a)===21}
-function settle(mult,msg){
- let r=s.round;
- s.balance+=r.bet*mult;
- s.peak=Math.max(s.peak,s.balance);
- r.active=false;
- r.msg=msg;
- s.history.unshift({bet:r.bet,net:r.bet*(mult-1),msg});
- save();
+function settleBJ(mult,msg,at=Date.now()){let r=s.round;if(!r?.active)return;let ret=round(r.bet*mult);credit(ret);r.active=false;r.msg=msg;r.net=round(ret-r.bet);log("Blackjack",r.bet,ret,msg,at);save()}
+function finishBJ(at=Date.now()){let r=s.round;if(!r?.active)return;if(total(r.p)>21){settleBJ(0,"Bust",at);return}while(total(r.d)<17)r.d.push(draw());let p=total(r.p),d=total(r.d);if(d>21||p>d)settleBJ(2,"You win",at);else if(p===d)settleBJ(1,"Push",at);else settleBJ(0,"Dealer wins",at)}
+function bjAdd(n){if(!ensureWeek())return;if(bjBet+n>s.balance)return toast("Not enough available coins.");bjBet+=n;render()}
+function bjClear(){bjBet=0;render()}function bjRepeat(){if(s.lastBJ>s.balance)return toast("Not enough coins for that wager.");bjBet=s.lastBJ;render()}
+function deal(){if(!ensureWeek()||s.round?.active||!debit(bjBet))return;if(s.shoe.length<60)s.shoe=shuffle();s.lastBJ=bjBet;s.round={bet:bjBet,p:[draw(),draw()],d:[draw(),draw()],active:true,msg:""};bjBet=0;let r=s.round;if(natural(r.p)||natural(r.d)){if(natural(r.p)&&natural(r.d))settleBJ(1,"Push");else if(natural(r.p))settleBJ(2.5,"Blackjack · 3:2");else settleBJ(0,"Dealer blackjack")}save();render()}
+function hit(){if(!ensureWeek()||!s.round?.active)return;s.round.p.push(draw());if(total(s.round.p)>=21)finishBJ();save();render()}function stand(){if(!ensureWeek())return;finishBJ();save();render()}
+function doubleBet(){if(!ensureWeek())return;let r=s.round;if(!r?.active||r.p.length!==2||!debit(r.bet))return;r.bet*=2;r.p.push(draw());finishBJ();save();render()}
+function cards(a,hide=false){return '<div class="cards">'+(a?.length?a.map((c,i)=>hide&&i===1?'<div class="playing hidden">◇</div>':'<div class="playing '+("♥♦".includes(c[1])?"red":"")+'"><span>'+["","A",2,3,4,5,6,7,8,9,10,"J","Q","K"][c[0]]+'</span><span class="suit">'+c[1]+'</span></div>').join(""):'<div class="playing empty">♠</div><div class="playing empty">♦</div>')+'</div>'}
+function blackjack(){let r=s.round,active=r?.active;return '<div class="panel"><div class="tablearea"><p class="small muted">Dealer '+(r?(active?"· "+total([r.d[0]]):"· "+total(r.d)):"")+'</p>'+cards(r?.d,active)+'<div class="divider"></div><p class="small muted">Your hand '+(r?"· "+total(r.p):"")+'</p>'+cards(r?.p)+'</div><div class="center" style="margin-top:15px"><h2 class="'+(r?.net>0?'positive':r?.net<0?'negative':'')+'">'+(active?'Bet: '+MONEY(r.bet):r?.msg||"Place your bet")+'</h2>'+(r&&!active?'<p class="small muted">'+SIGN(r.net)+' coins</p>':'')+'</div>'+(active?'<div class="row center wrap" style="margin-top:15px"><button class="button primary" onclick="hit()">Hit</button><button class="button neutral" onclick="stand()">Stand</button><button class="button" onclick="doubleBet()" '+(r.p.length!==2||s.balance<r.bet?'disabled':'')+'>Double</button></div>':'')+'</div>'+(!active?'<div class="panel center"><p class="small muted">Selected wager</p><div class="wager">'+MONEY(bjBet)+'</div><p class="small muted">'+(s.balance?(bjBet/s.balance*100).toFixed(1):"0.0")+'% of available balance</p>'+chips(null,"bjAdd")+'<div class="row center wrap"><button class="button neutral" onclick="bjClear()" '+(!bjBet?'disabled':'')+'>Clear bet</button><button class="button" onclick="bjRepeat()" '+(!s.lastBJ||s.lastBJ>s.balance?'disabled':'')+'>Repeat '+(s.lastBJ?MONEY(s.lastBJ):'bet')+'</button></div><button class="button primary full" style="margin-top:13px" onclick="deal()" '+(bjBet<1||bjBet>s.balance?'disabled':'')+'>Deal</button></div>':'')+'<p class="footnote">6 decks · Dealer stands on soft 17 · Blackjack pays 3:2. Splitting, insurance and surrender are not included in this prototype.</p>'}
+const WHEEL=[0,32,15,19,4,21,2,25,17,34,6,27,13,36,11,30,8,23,10,5,24,16,33,1,20,14,31,9,22,18,29,7,28,12,35,3,26];
+if(s.roulette.length) wheelAngle=(360-WHEEL.indexOf(s.roulette[0].n)*360/37)%360;
+const RED=new Set([1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36]);
+const color=n=>n===0?"green":RED.has(n)?"red":"black";
+const OUTSIDE=[["red","Red",2],["black","Black",2],["odd","Odd",2],["even","Even",2],["low","1–18",2],["high","19–36",2],["d1","1st dozen",3],["d2","2nd dozen",3],["d3","3rd dozen",3],["c1","Column 1",3],["c2","Column 2",3],["c3","Column 3",3]];
+function rouletteLabel(key){return key.startsWith("n")?"Number "+key.slice(1):OUTSIDE.find(x=>x[0]===key)?.[1]||key}
+function rouMultiplier(key,n){if(key.startsWith("n"))return +key.slice(1)===n?36:0;if(n===0)return 0;let win=key==="red"?RED.has(n):key==="black"?!RED.has(n):key==="odd"?n%2===1:key==="even"?n%2===0:key==="low"?n<=18:key==="high"?n>=19:key[0]==="d"?Math.ceil(n/12)===+key[1]:key[0]==="c"?(n-1)%3+1===+key[1]:false;return win?(["d","c"].includes(key[0])?3:2):0}
+function ruTotal(d=rouDraft){return Object.values(d).reduce((a,b)=>a+b,0)}
+function rouSelect(n){rouChip=n;render()}function rouAdd(k){if(!ensureWeek()||rouSpin)return;if(ruTotal()+rouChip>s.balance)return toast("Not enough available coins.");rouDraft[k]=(rouDraft[k]||0)+rouChip;render()}
+function rouRemove(k){delete rouDraft[k];render()}function rouClear(){rouDraft={};render()}function rouRepeat(){if(ruTotal(s.lastRou)>s.balance)return toast("Not enough coins for that wager.");rouDraft={...s.lastRou};render()}
+function rouletteSvg(){let a=2*Math.PI/37,c=140,r=130,inner=82;const point=(rad,t)=>[c+rad*Math.sin(t),c-rad*Math.cos(t)];let seg=WHEEL.map((n,i)=>{let t=i*a,l=t-a/2,h=t+a/2,P=point(r,l),Q=point(r,h),R=point(inner,h),S=point(inner,l),T=point(106,t);return '<path d="M '+P+' A '+r+' '+r+' 0 0 1 '+Q+' L '+R+' A '+inner+' '+inner+' 0 0 0 '+S+' Z" fill="'+(n===0?"#16845f":RED.has(n)?"#c84658":"#263345")+'" stroke="#fff" stroke-width=".7"/><text x="'+T[0]+'" y="'+T[1]+'" fill="white" font-size="10" font-weight="700" text-anchor="middle" dominant-baseline="central" transform="rotate('+(i*360/37)+' '+T[0]+' '+T[1]+')">'+n+'</text>'}).join("");return '<svg viewBox="0 0 280 280" aria-label="European roulette wheel"><circle cx="140" cy="140" r="138" fill="#e5ebf4"/><circle cx="140" cy="140" r="134" fill="white"/>'+seg+'<circle cx="140" cy="140" r="77" fill="#f4f7fc" stroke="#dce5ef"/><circle cx="140" cy="140" r="55" fill="white"/><circle cx="140" cy="140" r="16" fill="#e3efff"/><circle cx="140" cy="140" r="7" fill="#0878ed"/></svg>'}
+function uniform37(){if(globalThis.crypto?.getRandomValues){let a=new Uint32Array(1),max=Math.floor(4294967296/37)*37;do{crypto.getRandomValues(a)}while(a[0]>=max);return a[0]%37}return Math.floor(Math.random()*37)}
+function spin(){if(!ensureWeek()||rouSpin)return;let stake=ruTotal();if(!debit(stake))return;let pocket=uniform37(),draft={...rouDraft},ret=Object.entries(draft).reduce((a,[k,v])=>a+v*rouMultiplier(k,pocket),0);
+ // Persist the result immediately, so refreshing cannot undo a spin.
+ s.lastRou=draft;s.roulette.unshift({n:pocket,bet:stake,net:ret-stake,at:Date.now()});s.roulette=s.roulette.slice(0,50);credit(ret);for(let [k,v] of Object.entries(draft))log("Roulette",v,v*rouMultiplier(k,pocket),rouletteLabel(k)+" · "+pocket);rouDraft={};save();rouSpin=true;
+ const old=wheelAngle,index=WHEEL.indexOf(pocket),target=(360-index*360/37)%360;wheelAngle=old+5*360+(target-((old%360+360)%360)+360)%360;
+ let el=$("rotor");if(el)el.style.transform="rotate("+wheelAngle+"deg)";let btn=$("spinbtn");if(btn){btn.disabled=true;btn.textContent="Spinning…"}document.querySelectorAll("#view button").forEach(b=>b.disabled=true);
+ setTimeout(()=>{rouSpin=false;render();if(page==="roulette")toast("Result: "+pocket+" · "+SIGN(ret-stake)+" coins")},3200)
 }
-function deal(){
- rollover();
- let b=Number(document.getElementById("bet").value);
- if(!Number.isInteger(b)||b<1||b>s.balance||s.round?.active)return;
- if(s.shoe.length<60)s.shoe=shuffle();
- s.balance-=b;
- s.round={bet:b,p:[draw(),draw()],d:[draw(),draw()],active:true,msg:""};
- let r=s.round;
- if(natural(r.p)||natural(r.d)){
-  if(natural(r.p)&&natural(r.d))settle(1,"Push");
-  else if(natural(r.p))settle(2.5,"Blackjack!");
-  else settle(0,"Dealer blackjack");
+function roulette(){let total=ruTotal(),last=s.roulette[0];return '<div class="panel center"><div class="wheel-wrap"><span class="pointer"></span><div id="rotor" class="wheel-rotor" style="transform:rotate('+wheelAngle+'deg)">'+rouletteSvg()+'</div></div>'+(last?'<div class="row center"><span class="result-dot '+color(last.n)+'-bg">'+last.n+'</span><strong class="'+(last.net>0?'positive':last.net<0?'negative':'muted')+'">'+SIGN(last.net)+' coins</strong></div>':'<p class="muted small">Single-zero wheel · 37 pockets</p>')+'<div class="row center wrap" style="margin-top:13px">'+s.roulette.slice(0,9).map(r=>'<span class="result-dot '+color(r.n)+'-bg">'+r.n+'</span>').join("")+'</div></div><div class="panel"><div class="row between"><h2>Place bets</h2><span class="small muted">Selected chip '+MONEY(rouChip)+'</span></div>'+chips(rouChip,"rouSelect")+'<div class="roulette-grid">'+[0,...Array.from({length:36},(_,i)=>i+1)].map(n=>'<button class="number '+color(n)+'-bg '+(n===0?'zero':'')+'" onclick="rouAdd(\'n'+n+'\')">'+n+(rouDraft["n"+n]?'<span class="stakebadge">'+MONEY(rouDraft["n"+n])+'</span>':'')+'</button>').join("")+'</div><div class="outside">'+OUTSIDE.map(([k,label])=>'<button class="'+(k==="red"?"red-bg":k==="black"?"black-bg":"")+'" onclick="rouAdd(\''+k+'\')">'+label+(rouDraft[k]?'<span class="stakebadge">'+MONEY(rouDraft[k])+'</span>':'')+'</button>').join("")+'</div></div><div class="panel"><div class="row between"><h2>Total wager</h2><div class="wager">'+MONEY(total)+'</div></div><p class="small muted">'+(s.balance?(total/s.balance*100).toFixed(1):"0.0")+'% of balance</p>'+Object.entries(rouDraft).map(([k,v])=>'<div class="slipitem"><span>'+rouletteLabel(k)+'</span><div class="row"><strong>'+MONEY(v)+'</strong><button class="link" onclick="rouRemove(\''+k+'\')">×</button></div></div>').join("")+'<div class="row wrap" style="margin:12px 0"><button class="button neutral" onclick="rouClear()" '+(!total?'disabled':'')+'>Clear bets</button><button class="button" onclick="rouRepeat()" '+(!ruTotal(s.lastRou)||ruTotal(s.lastRou)>s.balance?'disabled':'')+'>Repeat bets</button></div><button id="spinbtn" class="button primary full" onclick="spin()" '+(total<1||total>s.balance||rouSpin?'disabled':'')+'>Spin</button></div><p class="footnote">Straight-up pays 35:1 · Color, parity and halves 1:1 · Dozens and columns 2:1. Zero loses all outside bets.</p>'}
+
+// Basketball: shared possession events produce mutually consistent score, assists, rebounds,
+// blocks and steals. Randomness is independent of wagers and generated before any bet.
+const STAT_KEYS=["pts","reb","ast","stl","blk"];
+const STAT_NAMES={pts:"Points",reb:"Rebounds",ast:"Assists",stl:"Steals",blk:"Blocks"};
+function randSeed(){if(globalThis.crypto?.getRandomValues)return crypto.getRandomValues(new Uint32Array(1))[0];return (Math.random()*4294967296)>>>0}
+function rng(seed){return ()=>{seed=(seed+0x6D2B79F5)|0;let t=Math.imul(seed^seed>>>15,1|seed);t=(t+Math.imul(t^t>>>7,61|t))^t;return ((t^t>>>14)>>>0)/4294967296}}
+function pick(a,w,r){let vals=a.map(w),x=r()*vals.reduce((q,b)=>q+b,0);for(let i=0;i<a.length;i++){x-=vals[i];if(x<=0)return a[i]}return a[a.length-1]}
+function initBox(a,b){return Object.fromEntries([...team(a).players,...team(b).players].map(p=>[p.id,{id:p.id,pts:0,reb:0,ast:0,stl:0,blk:0,fgm:0,fga:0,three:0}]))}
+function simulate(a,b,seed,keep=true){
+ const r=rng(seed),teams=[team(a),team(b)],box=initBox(a,b),score=[0,0],events=[],quarters=[[0,0],[0,0],[0,0],[0,0]],form={};
+ for(let p of [...teams[0].players,...teams[1].players]){let k=r(),hot=k<.075?.16:k>.93?-.17:(r()-.5)*.12;form[p.id]={hot,usage:.8+r()*.45}}
+ function possession(side,q,t){let off=teams[side].players,def=teams[1-side].players,sh=pick(off,p=>(p.index===0?2.4:p.index===1?1.25:0.85)*(p.shoot/85)*form[p.id].usage,r),d=pick(def,p=>p.def,r),changes=[],msg,points=0;
+ const add=(id,k,v=1)=>{box[id][k]+=v;changes.push([id,k,v])};
+ if(r()<.073+(d.def-80)*.0014){add(d.id,"stl");msg=d.name+" steals the ball from "+sh.name+"."}
+ else{
+  let three=r()< (sh.index===2?.14:.43)+(sh.three-75)*.004;
+  let made=r()<Math.max(.14,Math.min(.78,(three?.32:.49)+(sh.shoot-80)*.005+(sh.three-75)*(three?.002:0)+form[sh.id].hot-(d.def-80)*.0026));
+  let blocked=!made&&r()<.10+(d.def-80)*.005;
+  add(sh.id,"fga");
+  if(made){points=three?3:2;add(sh.id,"pts",points);add(sh.id,"fgm");if(three)add(sh.id,"three");score[side]+=points;quarters[q][side]+=points;let assist=r()<.72?pick(off.filter(p=>p.id!==sh.id),p=>(p.pass-50)*(p.index===1?1.5:1),r):null;if(assist)add(assist.id,"ast");msg=sh.name+" makes a "+(three?"three-pointer":"two-pointer")+(assist?", assisted by "+assist.name:".");}
+  else{if(blocked)add(d.id,"blk");let reb=r()<.73?pick(def,p=>p.reb*(p.index===2?2.2:1),r):pick(off,p=>p.reb*(p.index===2?2.2:1),r);add(reb.id,"reb");msg=(blocked?d.name+" blocks "+sh.name:sh.name+" misses a "+(three?"three-pointer":"shot"))+" · "+reb.name+" rebound.";}
  }
- save();
- render();
+ if(keep)events.push({t,q,side,points,changes,msg});
+ }
+ const possessions=36;
+ for(let q=0;q<4;q++){for(let i=0;i<possessions;i++){let t=(q+(i+.6+r()*.3)/possessions)/4*GAME_MS;possession((q+i)%2,q,Math.floor(t))}}
+ // Use extra possessions in a tied game; for fixed 30-minute testing, overtime events
+ // are grouped at the end of the fourth quarter and labeled separately in the result.
+ let ot=0;while(score[0]===score[1]&&ot<20){for(let side=0;side<2;side++)possession(side,3,GAME_MS-1);ot++}
+ if(score[0]===score[1]){let side=r()<.5?0:1,p=teams[side].players[0];box[p.id].pts+=2;box[p.id].fgm++;box[p.id].fga++;score[side]+=2;quarters[3][side]+=2;if(keep)events.push({t:GAME_MS-1,q:3,side,points:2,changes:[[p.id,"pts",2],[p.id,"fgm",1],[p.id,"fga",1]],msg:p.name+" scores the deciding basket."})}
+ return {box,score,events,quarters,overtime:ot};
 }
-function finish(){
- let r=s.round;
- if(!r?.active)return;
- if(total(r.p)>21){settle(0,"Bust");return}
- while(total(r.d)<17)r.d.push(draw());
- let p=total(r.p),d=total(r.d);
- if(d>21||p>d)settle(2,"You win");
- else if(p===d)settle(1,"Push");
- else settle(0,"Dealer wins");
+function average(values){return values.reduce((a,b)=>a+b,0)/values.length}
+function centeredLine(a){return Math.floor(average(a))+.5}
+function marketValue(m,res,g){if(m.type==="money")return res.score[m.side]-res.score[1-m.side];if(m.type==="spread")return res.score[m.side]-res.score[1-m.side]+m.line;if(m.type==="total")return res.score[0]+res.score[1]-m.line;if(m.type==="team")return res.score[m.side]-m.line;if(m.type==="prop")return res.box[m.pid][m.stat]-m.line;return 0}
+function marketWin(m,res,g){let v=marketValue(m,res,g);return m.direction==="under"?v<0:v>0}
+function makeMarkets(a,b,seed){
+ let sims=Array.from({length:110},(_,i)=>simulate(a,b,(seed+Math.imul(i+1,1597334677))>>>0,false)),g={a,b},ms=[];
+ const add=(m)=>{let p=(sims.filter(x=>marketWin(m,x,g)).length+3)/(sims.length+6),odds=Math.max(1.04,Math.min(15,Math.floor(95/p)/100));ms.push({...m,id:"m"+ms.length,odds})};
+ for(let side=0;side<2;side++)add({group:"Game lines",type:"money",side,label:team(side?b:a).name+" to win"});
+ let spread=centeredLine(sims.map(x=>x.score[1]-x.score[0]));
+ add({group:"Game lines",type:"spread",side:0,line:spread,label:team(a).name+" "+(spread>0?"+":"")+spread});add({group:"Game lines",type:"spread",side:1,line:-spread,label:team(b).name+" "+(-spread>0?"+":"")+(-spread)});
+ let line=centeredLine(sims.map(x=>x.score[0]+x.score[1]));
+ for(let direction of ["over","under"])add({group:"Game lines",type:"total",line,direction,label:(direction==="over"?"Over ":"Under ")+line+" total"});
+ for(let side=0;side<2;side++){let line=centeredLine(sims.map(x=>x.score[side]));for(let direction of ["over","under"])add({group:"Team props",type:"team",side,line,direction,label:team(side?b:a).name+" "+direction+" "+line+" points"})}
+ for(let p of [...team(a).players,...team(b).players])for(let stat of STAT_KEYS){let line=centeredLine(sims.map(x=>x.box[p.id][stat]));for(let direction of ["over","under"])add({group:p.name,type:"prop",pid:p.id,stat,line,direction,label:p.name+" "+direction+" "+line+" "+STAT_NAMES[stat].toLowerCase()})}
+ return ms
 }
-function hit(){
- if(!s.round?.active)return;
- s.round.p.push(draw());
- if(total(s.round.p)>=21)finish();
- save();render();
+function generateGame(){if(!ensureWeek())return;let a=$("homeTeam").value,b=$("awayTeam").value;if(a===b)return toast("Choose two different teams.");if(s.sports.filter(g=>!g.settled).length>=6)return toast("Up to six simultaneous testing games.");let id="g"+Date.now()+"-"+randSeed().toString(36),seed=randSeed(),g={id,a,b,markets:makeMarkets(a,b,randSeed()),result:simulate(a,b,seed,true),bets:[],start:null,end:null,settled:false,created:Date.now()};s.sports.push(g);sportGame=id;sportChoice=null;sportStake=0;sportTab="markets";save();go("match")}
+function currentGame(){return s.sports.find(g=>g.id===sportGame)}
+function matchOpen(id){sportGame=id;sportTab="markets";sportChoice=null;sportStake=0;go("match")}
+function sportSelect(id){let g=currentGame();if(g.start!==null)return;sportChoice=id;render();document.getElementById('sportsSlip')?.scrollIntoView({block:'center',behavior:'smooth'})}
+function sportAdd(n){if(sportStake+n>s.balance)return toast("Not enough available coins.");sportStake+=n;render()}
+function lockBet(){if(!ensureWeek())return;let g=currentGame(),m=g?.markets.find(m=>m.id===sportChoice);if(!g||g.start!==null||!m||g.bets.length>=20||g.bets.some(b=>b.id===m.id))return toast("Selection unavailable.");if(Date.now()+GAME_MS>=nextWeek(s.week))return toast("Wagers are closed near Sunday's reset.");if(!debit(sportStake))return;g.bets.push({...m,stake:sportStake,status:"Pending"});sportStake=0;sportChoice=null;save();render()}
+function cancelSportBet(i){let g=currentGame();if(g?.start!==null||!g.bets[i])return;credit(g.bets[i].stake);g.bets.splice(i,1);save();render()}
+function discardMatch(){let g=currentGame();if(!g||g.start!==null)return;for(let b of g.bets)credit(b.stake);s.sports=s.sports.filter(x=>x.id!==g.id);sportGame=null;save();go('sports')}
+function startMatch(){if(!ensureWeek())return;let g=currentGame();if(!g||g.start!==null)return;if(g.bets.length&&Date.now()+GAME_MS>=nextWeek(s.week)){return toast("Remove wagers before starting a game that crosses the reset.")}g.start=Date.now();g.end=g.start+GAME_MS;save();sportTab="live";render()}
+function liveData(g,now=Date.now()){let elapsed=g.start===null?0:Math.max(0,Math.min(GAME_MS,now-g.start)),box=initBox(g.a,g.b),score=[0,0],events=[],q=elapsed===GAME_MS?3:Math.min(3,Math.floor(elapsed/(GAME_MS/4)));for(let e of g.result.events){if(e.t>elapsed)break;score[e.side]+=e.points;for(let [id,k,v] of e.changes)box[id][k]+=v;events.push(e)}return {elapsed,box,score,events,q}}
+function clockText(t){let sec=Math.max(0,Math.ceil(t/1000));return Math.floor(sec/60)+":"+String(sec%60).padStart(2,"0")}
+function quarterText(d){return d.elapsed>=GAME_MS?"Final":"Q"+(d.q+1)+" · "+clockText((d.q+1)*GAME_MS/4-d.elapsed)}
+function gameName(g){return team(g.a).name+" vs "+team(g.b).name}
+function scoreboard(g,d){let a=team(g.a),b=team(g.b);return '<div class="scoreboard"><div><div class="teammark">'+a.id+'</div><div class="score">'+d.score[0]+'</div><div class="teamname">'+a.name+'</div><div class="teamcity">'+a.city+'</div></div><div><span class="tag '+(g.start&&!g.settled?'blue':'')+'">'+(g.start===null?'Pregame':quarterText(d))+'</span></div><div><div class="teammark">'+b.id+'</div><div class="score">'+d.score[1]+'</div><div class="teamname">'+b.name+'</div><div class="teamcity">'+b.city+'</div></div></div><div class="progress" style="margin-top:17px"><span style="width:'+Math.round(d.elapsed/GAME_MS*100)+'%"></span></div>'}
+function sports(){let active=s.sports.filter(g=>!g.settled),finished=s.sports.filter(g=>g.settled).slice().reverse().slice(0,8);return '<div class="panel"><div class="row between"><h2>Generate matchup</h2><span class="tag blue">Test mode</span></div><p class="small muted" style="margin:9px 0 14px">Select teams and start a 30-minute simulated game.</p><div class="stack"><label class="small muted">Home team<select class="select" id="homeTeam">'+TEAMS.map(t=>'<option value="'+t.id+'">'+t.city+' '+t.name+'</option>').join("")+'</select></label><label class="small muted">Away team<select class="select" id="awayTeam">'+TEAMS.map((t,i)=>'<option value="'+t.id+'" '+(i===1?'selected':'')+'>'+t.city+' '+t.name+'</option>').join("")+'</select></label><button class="button primary full" onclick="generateGame()">Generate game</button></div></div><button class="tile" onclick="go(\'mybets\')"><span class="gameicon">✓</span><span><strong>My Bets</strong><small>Pending wagers and results</small></span><span class="arrow">›</span></button><div class="panel"><h2>Upcoming & live</h2>'+ (active.length?active.map(g=>gameTile(g)).join(""):'<p class="muted small" style="margin-top:10px">No active games.</p>')+'</div><div class="panel"><h2>Recent results</h2>'+(finished.length?finished.map(g=>gameTile(g)).join(""):'<p class="muted small" style="margin-top:10px">No completed games.</p>')+'</div><div class="panel"><h2>League roster</h2>'+TEAMS.map(t=>'<div class="divider"></div><div class="row"><span class="teammark" style="margin:0;width:34px;height:34px;font-size:12px">'+t.id+'</span><strong>'+t.city+' '+t.name+'</strong></div>'+t.players.map(p=>'<button class="listrow" style="width:100%;background:none;text-align:left" onclick="openPlayer(\''+p.id+'\')"><span>'+p.name+' <span class="small muted">· '+p.role+'</span></span><strong class="accent">'+p.ovr+' ›</strong></button>').join("")).join("")+'</div>'}
+function gameTile(g){let d=liveData(g);return '<button class="tile" style="margin-top:10px;padding:12px" onclick="matchOpen(\''+g.id+'\')"><span class="teammark" style="margin:0">'+team(g.a).id+'</span><span><strong>'+gameName(g)+'</strong><small>'+(g.start===null?'Pregame':d.score[0]+' – '+d.score[1]+' · '+quarterText(d))+'</small></span><span class="arrow">›</span></button>'}
+function boxTable(g,box){return [g.a,g.b].map(id=>'<h3 style="margin:14px 0 4px">'+team(id).name+'</h3><div class="scrolltable"><table><thead><tr><th>PLAYER</th><th>PTS</th><th>REB</th><th>AST</th><th>STL</th><th>BLK</th><th>FG</th></tr></thead><tbody>'+team(id).players.map(p=>{let b=box[p.id];return '<tr><td><button class="link" style="padding:0;text-align:left" onclick="openPlayer(\''+p.id+'\')">'+p.name+'</button></td>'+STAT_KEYS.map(k=>'<td>'+b[k]+'</td>').join("")+'<td>'+b.fgm+'-'+b.fga+'</td></tr>'}).join("")+'</tbody></table></div>').join("")}
+function gameSummary(g){let res=g.result,w=res.score[0]>res.score[1]?0:1,win=team(w?g.b:g.a),lose=team(w?g.a:g.b),top=Object.values(res.box).sort((a,b)=>b.pts-a.pts)[0],best=player(top.id);let margin=Math.abs(res.score[0]-res.score[1]);return win.city+' '+win.name+' defeated '+lose.city+' '+lose.name+' '+res.score[w]+'–'+res.score[1-w]+'. '+best.name+' led all scorers with '+top.pts+' points, '+top.reb+' rebounds and '+top.ast+' assists. '+(margin<=5?'It was a close contest.':margin>=20?'The winning side pulled away by '+margin+' points.':'The final margin was '+margin+' points.')+(res.overtime?' Additional deciding possessions broke a regulation tie.':'')}
+function marketButton(m,g){let selected=sportChoice===m.id,placed=g.bets.some(b=>b.id===m.id);return '<button class="'+(selected?'selected':'')+'" onclick="sportSelect(\''+m.id+'\')" '+(placed?'disabled':'')+'>'+esc(m.label)+'<strong>'+m.odds.toFixed(2)+'×'+(placed?' · Placed':'')+'</strong></button>'}
+function markets(g){let groups=[...new Set(g.markets.map(m=>m.group))];return groups.map(group=>'<div class="panel"><h2>'+esc(group)+'</h2>'+(group==="Game lines"||group==="Team props"?'':('<p class="small muted">'+player(g.markets.find(m=>m.group===group).pid).role+' · OVR '+player(g.markets.find(m=>m.group===group).pid).ovr+'</p>'))+'<div class="market">'+g.markets.filter(m=>m.group===group).map(m=>marketButton(m,g)).join("")+'</div></div>').join("")}
+function placement(g){let m=g.markets.find(m=>m.id===sportChoice);return m?'<div id="sportsSlip" class="panel"><h2>Bet slip</h2><p style="margin-top:8px">'+esc(m.label)+' · '+m.odds.toFixed(2)+'×</p><div class="center"><div class="wager">'+MONEY(sportStake)+'</div><p class="small muted">Possible return '+MONEY(round(sportStake*m.odds))+' coins</p></div>'+chips(null,"sportAdd")+'<div class="row"><button class="button neutral" onclick="sportStake=0;render()">Clear</button><button class="button primary" style="flex:1" onclick="lockBet()" '+(sportStake<1||sportStake>s.balance?'disabled':'')+'>Place wager</button></div></div>':''}
+function betList(g,editable=false){return g.bets.length?g.bets.map((b,i)=>'<div class="listrow"><span><strong>'+esc(b.label)+'</strong><p class="small muted">'+MONEY(b.stake)+' coins · '+b.odds.toFixed(2)+'×</p></span>'+(editable?'<button class="link" onclick="cancelSportBet('+i+')">Remove</button>':'<span class="tag '+(b.status==="Won"?'green':b.status==="Lost"?'red':'blue')+'">'+b.status+(b.status==="Won"?' +'+MONEY(b.returned-b.stake):'')+'</span>')+'</div>').join(""):'<p class="small muted">No wagers placed on this matchup.</p>'}
+function feed(d){return d.events.length?d.events.slice(-35).reverse().map(e=>'<div class="listrow"><span class="small muted" style="min-width:56px">Q'+(e.q+1)+' '+clockText((e.q+1)*GAME_MS/4-e.t)+'</span><span class="medium">'+esc(e.msg)+'</span></div>').join(""):'<p class="muted small">Play-by-play will appear as the game progresses.</p>'}
+function liveArea(g){let d=liveData(g),final=g.settled;return '<div id="liveContent"><div class="panel">'+scoreboard(g,d)+'</div>'+(final?'<div class="panel"><h2>Game summary</h2><p style="margin-top:9px">'+esc(gameSummary(g))+'</p><div class="divider"></div><h3>Quarter scores</h3><table><thead><tr><th>Team</th><th>Q1</th><th>Q2</th><th>Q3</th><th>Q4</th><th>Final</th></tr></thead><tbody>'+[0,1].map(i=>'<tr><td>'+team(i?g.b:g.a).name+'</td>'+g.result.quarters.map(q=>'<td>'+q[i]+'</td>').join("")+'<td>'+g.result.score[i]+'</td></tr>').join("")+'</tbody></table></div>':'')+'<div class="panel"><h2>'+ (final?'Final box score':'Live box score')+'</h2>'+boxTable(g,d.box)+'</div><div class="panel"><h2>Your wagers</h2>'+betList(g)+'</div><div class="panel"><h2>Play-by-play</h2><div class="feed">'+feed(d)+'</div></div></div>'}
+function match(){let g=currentGame();if(!g)return '<p>Matchup unavailable.</p>';if(g.start!==null)return liveArea(g);
+ return '<div class="panel">'+scoreboard(g,liveData(g))+'<div class="divider"></div><div class="row between"><span class="small muted">Time to play</span><strong>30 minutes</strong></div><button class="button primary full" style="margin-top:13px" onclick="startMatch()">Start game</button><button class="button neutral full" style="margin-top:8px" onclick="discardMatch()">Discard matchup & refund stakes</button></div><div class="panel"><h2>My wagers</h2>'+betList(g,true)+'</div>'+placement(g)+'<div class="panel"><h2>Player profiles</h2>'+[...team(g.a).players,...team(g.b).players].map(p=>'<button class="listrow" style="width:100%;background:none;text-align:left" onclick="openPlayer(\''+p.id+'\')"><span>'+p.name+'<span class="small muted"> · '+p.role+'</span></span><strong class="accent">'+p.ovr+' ›</strong></button>').join("")+'</div>'+markets(g)+'<p class="footnote">Decimal odds include the original stake. Lines and odds are estimates from simulated matchups. Results are fictional and determined independently of wagers.</p>'
 }
-function stand(){finish();render()}
-function doubleBet(){
- let r=s.round;
- if(!r?.active||r.p.length!==2||s.balance<r.bet)return;
- s.balance-=r.bet;
- r.bet*=2;
- r.p.push(draw());
- finish();render();
+function mybets(){let gs=s.sports.slice().reverse().filter(g=>g.bets.length);return '<div class="panel"><h2>Basketball wagers</h2>'+(gs.length?gs.map(g=>'<div class="divider"></div><button class="link" onclick="matchOpen(\''+g.id+'\')">'+gameName(g)+' · '+(g.settled?"Final":g.start===null?"Pregame":quarterText(liveData(g)))+'</button>'+g.bets.map(b=>{let d=liveData(g),current=g.start===null?'':b.type==="prop"?MONEY(d.box[b.pid][b.stat])+" "+STAT_NAMES[b.stat].toLowerCase():b.type==="total"?MONEY(d.score[0]+d.score[1])+" total points":b.type==="team"?MONEY(d.score[b.side])+" points":d.score.join("–");return '<div class="listrow"><span><strong>'+esc(b.label)+'</strong><p class="small muted">'+MONEY(b.stake)+' coins · '+b.odds.toFixed(2)+'×'+(current?' · Current: '+current:'')+'</p></span><span class="tag '+(b.status==="Won"?'green':b.status==="Lost"?'red':'blue')+'">'+b.status+'</span></div>'}).join("")).join(""):'<p class="small muted" style="margin-top:10px">No basketball wagers yet.</p>')+'</div>'}
+function openPlayer(id){playerId=id;go("player")}
+function playerPage(){let p=player(playerId),h=s.career[p.id],t=team(p.team);return '<div class="panel"><div class="row"><span class="teammark" style="margin:0">'+t.id+'</span><div><h2>'+p.name+'</h2><p class="small muted">'+t.city+' '+t.name+' · '+p.role+'</p></div></div><div class="stat-grid" style="margin-top:14px">'+metric("Overall",p.ovr)+metric("Games played",h?.games||0)+'</div></div><div class="panel"><h2>Career averages</h2><div class="stat-grid" style="margin-top:12px">'+STAT_KEYS.map(k=>metric(STAT_NAMES[k],h?.games?(h[k]/h.games).toFixed(1):"—")).join("")+'</div><p class="small muted" style="margin-top:10px">'+(h?.games?"Calculated from completed fictional games.":"No completed games yet. Ratings determine baseline performance.")+'</p></div><div class="panel"><h2>Attributes</h2>'+[["Scoring",p.shoot],["Passing",p.pass],["Rebounding",p.reb],["Defense",p.def],["Three-point shooting",p.three]].map(([k,v])=>'<div class="row between" style="margin:13px 0 6px"><span>'+k+'</span><strong>'+v+'</strong></div><div class="progress"><span style="width:'+v+'%"></span></div>').join("")+'</div><div class="panel"><h2>Recent games</h2>'+(h?.recent.length?'<div class="scrolltable"><table><thead><tr><th>Date</th>'+STAT_KEYS.map(k=>'<th>'+k.toUpperCase()+'</th>').join("")+'</tr></thead><tbody>'+h.recent.map(x=>'<tr><td>'+dateLabel(x.at)+'</td>'+STAT_KEYS.map(k=>'<td>'+x[k]+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>':'<p class="small muted" style="margin-top:10px">No history yet.</p>')+'</div>'}
+function recapSlides(r){
+ let a=stats(r),rank=s.records.filter(x=>x.end>r.end).length+1,banked=s.records.reduce((n,x)=>n+x.end,0);
+ return [["Weekly finish",MONEY(r.end),"coins remaining from "+MONEY(r.start)+" starting coins."],["Net result",SIGN(r.end-r.start),"coins compared with your allowance."],["Weekly high",MONEY(r.peak),"your highest available balance."],["Most played",a.most,a.count+" completed wagers this week."],["Most profitable",a.profit?a.profit[0]:"No net-positive game",a.profit?"+"+MONEY(a.profit[1].net)+" coins net":"No game finished with a positive net result."],["Largest wager",a.bigBet?MONEY(a.bigBet.bet):"—",a.bigBet?esc(a.bigBet.label||a.bigBet.msg||a.bigBet.game):"No completed wagers."],["Biggest win",a.bigWin?"+"+MONEY(a.bigWin.net):"—",a.bigWin?esc(a.bigWin.label||a.bigWin.msg||a.bigWin.game):"No winning wagers."],["Your week in the books",r.snapshot?"Archived":"#"+rank,r.snapshot?"Your pre-update progress is preserved.":MONEY(r.end)+" coins banked · "+MONEY(banked)+" lifetime banked."]]
 }
-function cards(a,hide=false){
- return '<div class="cards">'+a.map((c,i)=>{
- if(hide&&i===1)return '<div class="card hidden">◆</div>';
- let rank=["","A",2,3,4,5,6,7,8,9,10,"J","Q","K"][c[0]];
- return '<div class="card '+("♥♦".includes(c[1])?"red":"")+'">'+rank+c[1]+'</div>';
- }).join("")+'</div>';
-}
-function go(p){page=p;render()}
+function openRecap(r){recap=r;recapIndex=0;renderRecap()}
+function showPending(){if(s.pendingRecap&&!recap){let r=s.records.find(r=>r.id===s.pendingRecap);if(r)openRecap(r)}}
+function closeRecap(){if(recap?.id===s.pendingRecap)s.pendingRecap=null;recap=null;save();$("modal").innerHTML="";render()}
+function recapNav(n){let max=recapSlides(recap).length-1;recapIndex=Math.max(0,Math.min(max,recapIndex+n));renderRecap()}
+function renderRecap(){if(!recap)return;let slides=recapSlides(recap),x=slides[recapIndex];$("modal").innerHTML='<div class="overlay"><div class="sheet recap" role="dialog" aria-modal="true" aria-label="Your Week Wrapped"><div><div class="row between"><span class="tag blue">Your Week Wrapped</span><button class="link" onclick="closeRecap()">Close</button></div><p class="small muted" style="margin-top:10px">'+esc(recap.date)+'</p></div><div class="recapHero"><h2>'+x[0]+'</h2><div class="big" style="margin:16px 0">'+x[1]+'</div><p class="muted">'+x[2]+'</p></div><div><div class="dots">'+slides.map((_,i)=>'<span class="'+(i===recapIndex?'active':'')+'"></span>').join("")+'</div><div class="row" style="margin-top:18px"><button class="button neutral" onclick="recapNav(-1)" '+(!recapIndex?'disabled':'')+'>Back</button><button class="button primary" style="flex:1" onclick="'+(recapIndex===slides.length-1?'closeRecap()':'recapNav(1)')+'">'+(recapIndex===slides.length-1?'Done':'Next')+'</button></div></div></div></div>';let start=0,el=$("modal");el.ontouchstart=e=>start=e.changedTouches[0].clientX;el.ontouchend=e=>{let dx=e.changedTouches[0].clientX-start;if(Math.abs(dx)>55)recapNav(dx<0?1:-1)}}
 function render(){
- rollover();
- document.getElementById("balance").textContent=s.balance.toLocaleString();
- let next=new Date(s.week);
- next.setDate(next.getDate()+7);
- document.getElementById("reset").textContent="Next reset: "+next.toLocaleDateString();
- let v=document.getElementById("view"),r=s.round;
- if(page==="home"){
- v.innerHTML=`<h2>Choose a game</h2>
- <div class="panel">
- <button class="game" onclick="go('blackjack')">♠　Blackjack　›</button>
- <button class="game" disabled>◉　Roulette · Coming later</button>
- <button class="game" disabled>⚄　Craps · Coming later</button>
- </div>
- <div class="panel"><h2>This week</h2>
- Highest balance: ${s.peak} coins</div>`;
- }
- if(page==="blackjack"){
- v.innerHTML=`<h2>Blackjack</h2>
- <div class="panel">
- <small>Dealer ${r&&!r.active?total(r.d):""}</small>
- ${r?cards(r.d,r.active):""}
- <small>Your hand ${r?total(r.p):""}</small>
- ${r?cards(r.p):""}
- <h2>${r?.active?"Bet: "+r.bet+" coins":r?.msg||"Place your bet"}</h2>
- ${r?.active?`<div class="actions">
- <button onclick="hit()">Hit</button>
- <button onclick="stand()">Stand</button>
- <button onclick="doubleBet()" ${r.p.length!==2||s.balance<r.bet?"disabled":""}>Double</button>
- </div>`:`<div class="actions">
- <input id="bet" type="number" min="1" max="${Math.floor(s.balance)}" value="1">
- <button onclick="deal()" ${s.balance<1?"disabled":""}>Deal</button>
- </div>`}
- </div>
- <p class="muted">Six decks · Dealer stands on soft 17 · Blackjack pays 3:2. Virtual coins only. No real money.</p>`;
- }
- if(page==="wallet"){
- v.innerHTML='<div class="panel"><h2>Weekly history</h2>'+
- (s.history.map(h=>'<p>'+h.msg+' · '+(h.net>0?"+":"")+h.net+' coins</p>').join("")||"No completed hands yet.")+'</div>';
- }
- if(page==="records"){
- v.innerHTML='<div class="panel"><h2>Personal records</h2><p>Current weekly high: '+s.peak+'</p>'+
- s.records.slice().sort((a,b)=>b.peak-a.peak).map(h=>'<p>'+h.date+' · Peak '+h.peak+' · Finish '+h.end+'</p>').join("")+'</div>';
- }
- save();
+ renderHeader();
+ let html=({home:renderHome,wallet:renderWallet,records:renderRecords,week:renderWeek,blackjack,roulette,sports,match,player:playerPage,mybets})[page]();
+ $("view").innerHTML=(storageError?'<div class="error">Local saving is unavailable. Progress may be lost when you close the app.</div>':'')+html;
+ if(page==="roulette"&&rouSpin)document.querySelectorAll("#view button").forEach(b=>b.disabled=true)
 }
-render();
-setInterval(()=>{if(s.week!==week())render()},1000);
+function tick(){
+ let changed=sync();updateClock();
+ if(changed){render();showPending();return}
+ if(Date.now()-lastTick<2000)return;lastTick=Date.now();
+ let g=currentGame();
+ if(page==="match"&&g?.start!==null&&g&&!g.settled){
+  let content=$("liveContent"),old=content?.querySelector(".feed")?.scrollTop||0;if(content){content.outerHTML=liveArea(g);let f=$("liveContent")?.querySelector(".feed");if(f)f.scrollTop=old}
+ }
+ if(page==="mybets"&&s.sports.some(g=>g.start!==null&&!g.settled))$("view").innerHTML=mybets();
+}
+sync();save();render();showPending();if(notice)toast(notice);setInterval(tick,1000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){tick();showPending()}});
+if("serviceWorker" in navigator&&location.protocol!=="file:"){navigator.serviceWorker.register("./sw.js").catch(()=>{});}
 </script>
 </body>
 </html>
